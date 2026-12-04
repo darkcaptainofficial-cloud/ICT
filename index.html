@@ -1,13 +1,11 @@
-from pathlib import Path
-
-html = r'''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="ARUSH ICT ACADEMY - A/L ICT learning portal">
-<title>ARUSH ICT ACADEMY | A/L ICT</title>
+<title>abc ICT ACADEMY | A/L ICT</title>
 <style>
 :root{
   --bg:#f8f9ff;--surface:#fff;--surface2:#f1f0ff;--text:#18213b;
@@ -375,8 +373,5 @@ startApp();
 </script>
 </body>
 </html>
-'''
-
-out = Path("/mnt/data/ARUSH-ICT-ACADEMY-FULL-FIXED.html")
 out.write_text(html, encoding="utf-8")
 print(f"Created {out.name} ({len(html):,} characters).")
