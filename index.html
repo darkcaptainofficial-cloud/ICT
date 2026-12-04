@@ -1,195 +1,120 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f7ff">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b1c">
 <title>ARUSH ICT ACADEMY | A/L ICT</title>
-
 <style>
-:root{
---bg:#f5f7ff;--surface:#fff;--surface2:#f0f2ff;
---text:#17213b;--muted:#68738e;--line:#e2e7f3;
---primary:#5b5ce2;--shadow:0 15px 45px rgba(36,48,90,.09);
-}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#080b1c;--surface:rgba(18,23,48,.82);--surface2:#171d3c;--text:#f5f7ff;--muted:#aab4d3;--line:rgba(166,181,255,.17);--primary:#7b72ff;--cyan:#42e4ff;--good:#35d49a;--shadow:0 24px 70px rgba(0,0,0,.28)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);
-font-family:Inter,system-ui,Arial,sans-serif;line-height:1.6;
-transition:background .4s,color .4s}
-a{text-decoration:none;color:inherit}
-header{position:sticky;top:0;z-index:20;background:#ffffffed;
-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.nav{max-width:1200px;margin:auto;padding:13px 22px;
-display:flex;align-items:center;justify-content:space-between;gap:15px}
-.brand{display:flex;align-items:center;gap:11px;font-weight:900}
-.logo{width:44px;height:44px;border-radius:15px;
-display:grid;place-items:center;color:white;
-background:linear-gradient(135deg,#5658df,#a36bff);
-box-shadow:0 7px 20px #7775ff55;animation:logoPulse 3s infinite}
-nav{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
-nav a,.themebtn{padding:9px 11px;border-radius:11px;
-color:var(--muted);font-size:13px;font-weight:750;border:0;background:transparent}
-nav a:hover,.themebtn:hover{background:var(--surface2);color:var(--primary)}
-button{font:inherit;cursor:pointer}
-main{max-width:1200px;margin:auto;padding:35px 22px 70px}
-.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:24px}
-.hero-main{padding:48px;border-radius:30px;
-background:linear-gradient(125deg,#fff,#efedff);
-border:1px solid var(--line);box-shadow:var(--shadow);
-position:relative;overflow:hidden}
-.hero-main:after{content:"";position:absolute;width:260px;height:260px;
-right:-90px;bottom:-130px;border-radius:50%;
-background:#8e83ff20;animation:float 6s ease-in-out infinite}
-.eyebrow,.tag{display:inline-block;background:#e9eaff;color:#4e50c9;
-border-radius:999px;padding:6px 12px;font-size:12px;font-weight:850}
-h1{font-size:clamp(35px,5vw,60px);line-height:1.08;margin:20px 0}
-.accent{color:var(--primary)}
-.lead{color:var(--muted);max-width:620px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.btn{display:inline-flex;align-items:center;justify-content:center;
-border:0;border-radius:13px;padding:12px 17px;
-background:var(--primary);color:white;font-weight:800;
-transition:transform .25s,box-shadow .25s}
-.btn:hover{transform:translateY(-4px);box-shadow:0 10px 25px #5b5ce255}
-.btn.secondary{background:#eceeff;color:#4f50c8}
-.btn.small{padding:8px 12px;font-size:13px}
-.teacher-card,.card,.panel,.stat{background:var(--surface);
-border:1px solid var(--line);border-radius:21px;padding:22px;
-box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s}
-.teacher-card:hover,.card:hover,.stat:hover{
-transform:translateY(-6px);box-shadow:0 20px 45px #4e50c91c}
-.teacher-card{text-align:center;display:flex;flex-direction:column;
-align-items:center;justify-content:center;animation:float 5s ease-in-out infinite}
-.avatar{width:112px;height:112px;border-radius:30px;
-background:linear-gradient(135deg,#e5e7ff,#d8d0ff);
-display:grid;place-items:center;color:#5557d5;font-size:36px;font-weight:900}
-.teacher-card p,.card p,.section-head p{color:var(--muted);font-size:13px}
-.teacher-card a{color:var(--primary);font-weight:800}
-.stats,.grid{display:grid;grid-template-columns:repeat(3,1fr);
-gap:15px;margin:25px 0}
-.stat b{display:block;font-size:24px}
-.stat span{font-size:12px;color:var(--muted)}
-.section-head{margin:30px 0 15px}
-.section-head h2{margin:0;font-size:26px}
-.grid{margin-top:12px}
-.card h3{margin:10px 0 5px}
-.panel{margin-top:18px}
-.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.field{display:flex;flex-direction:column;gap:6px}
-.full{grid-column:1/-1}
-label{font-size:12px;font-weight:800;color:var(--muted)}
-input,textarea,select{width:100%;padding:13px;
-border:1px solid var(--line);border-radius:12px;
-background:#fbfcff;color:var(--text);font:inherit;outline:none;
-transition:border .2s,box-shadow .2s}
-input:focus,textarea:focus,select:focus{
-border-color:var(--primary);box-shadow:0 0 0 4px #5b5ce21b}
-textarea{min-height:90px}
-.status{font-size:13px;color:var(--muted);margin-top:10px;min-height:20px}
-.hidden{display:none!important}
-.list{display:grid;gap:12px}
-.item{padding:15px;border:1px solid var(--line);border-radius:15px;
-display:flex;justify-content:space-between;align-items:center;
-gap:13px;background:var(--surface2);flex-wrap:wrap}
-.item small{color:var(--muted);display:block}
-.class-thumb{width:100%;height:170px;object-fit:cover;
-border-radius:14px;margin-bottom:12px;background:var(--surface2)}
-.class-item{display:block;overflow:hidden}
-.class-item .btn{margin-top:12px}
-footer{text-align:center;padding:28px;border-top:1px solid var(--line);
-color:var(--muted);font-size:12px}
-hr{border:0;border-top:1px solid var(--line);margin:25px 0}
-.reveal{opacity:0;transform:translateY(25px);
-transition:opacity .7s,transform .7s}
-.reveal.visible{opacity:1;transform:translateY(0)}
-.loading{display:inline-block;width:18px;height:18px;
-border:3px solid #ddd;border-top-color:var(--primary);
-border-radius:50%;animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes float{0%,100%{transform:translateY(0)}
-50%{transform:translateY(-10px)}}
-@keyframes logoPulse{0%,100%{box-shadow:0 7px 20px #7775ff55}
-50%{box-shadow:0 7px 30px #7775ff99}}
-@keyframes pageIn{from{opacity:0;transform:translateY(15px)}
-to{opacity:1;transform:translateY(0)}}
-section:not(.hidden){animation:pageIn .55s ease both}
-body.dark{
---bg:#111528;--surface:#1b2239;--surface2:#252e4b;
---text:#eef1ff;--muted:#aab3cc;--line:#303a59;
---shadow:0 14px 38px rgba(0,0,0,.18)
-}
-body.dark header{background:#1b2239ed}
-body.dark .hero-main{background:linear-gradient(125deg,#1b2239,#29254b)}
-body.dark input,body.dark textarea,body.dark select{background:#151c31;color:var(--text)}
-body.dark .item{background:#252e4b}
-@media(max-width:850px){
-.hero{grid-template-columns:1fr}
-.grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:580px){
-.nav{align-items:flex-start;flex-direction:column}
-nav{justify-content:flex-start}
-.hero-main{padding:27px}
-.grid,.stats,.formgrid{grid-template-columns:1fr}
-.full{grid-column:auto}
-main{padding:22px 14px 50px}
-}
-@media(prefers-reduced-motion:reduce){
-*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(circle at 12% 15%,rgba(75,91,255,.25),transparent 32%),radial-gradient(circle at 88% 28%,rgba(0,224,255,.13),transparent 28%),linear-gradient(145deg,#080b1c,#101532 55%,#090d20)}
+#particles{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.particle{position:absolute;width:3px;height:3px;border-radius:50%;background:#8beeff;box-shadow:0 0 14px #50dfff;opacity:.55;animation:floatUp linear infinite}
+@keyframes floatUp{from{transform:translateY(110vh) translateX(0);opacity:0}15%{opacity:.6}85%{opacity:.45}to{transform:translateY(-15vh) translateX(70px);opacity:0}}
+header{position:sticky;top:0;z-index:30;background:rgba(8,11,28,.78);backdrop-filter:blur(22px);border-bottom:1px solid var(--line)}
+.nav{max-width:1240px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.4px}.logo{width:43px;height:43px;border-radius:15px;background:linear-gradient(135deg,#626bff,#16d9ee);color:#06101e;display:grid;place-items:center;font-weight:1000;box-shadow:0 0 25px #536cff70}
+nav{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}nav a,.themebtn{border:1px solid transparent;border-radius:11px;padding:9px 11px;color:#c3cbe5;text-decoration:none;font-size:12px;font-weight:800;background:transparent;cursor:pointer;transition:.25s}nav a:hover,.themebtn:hover{background:#ffffff12;border-color:var(--line);color:white;transform:translateY(-2px)}
+main{max-width:1240px;margin:auto;padding:28px 22px 80px}
+.hero{min-height:590px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:30px;background:#10152e;box-shadow:var(--shadow);display:flex;align-items:center}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.44;filter:saturate(1.25);transform:scale(1.04);animation:slowZoom 24s ease-in-out infinite alternate}
+@keyframes slowZoom{to{transform:scale(1.14)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,10,26,.96) 0%,rgba(8,12,31,.82) 48%,rgba(8,12,31,.25) 100%),linear-gradient(0deg,rgba(8,11,28,.65),transparent 50%);pointer-events:none}
+.hero-content{position:relative;z-index:2;padding:clamp(28px,6vw,76px);max-width:850px;animation:heroIn 1.1s both}
+@keyframes heroIn{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+.eyebrow,.tag{display:inline-flex;align-items:center;gap:8px;background:#7772ff24;color:#a9eaff;border:1px solid #8e8aff55;border-radius:999px;padding:7px 13px;font-size:11px;font-weight:900;letter-spacing:1.3px}
+.pulse{width:7px;height:7px;background:#46f0bd;border-radius:50%;box-shadow:0 0 13px #46f0bd;animation:pulse 1.4s infinite}@keyframes pulse{50%{opacity:.35;transform:scale(.65)}}
+h1{font-size:clamp(38px,6vw,76px);line-height:1.02;letter-spacing:-2.8px;margin:22px 0 18px;font-weight:900}.accent{background:linear-gradient(90deg,#a69aff,#49e8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#c0c9e6;max-width:650px;font-size:clamp(14px,1.7vw,18px)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:13px;padding:12px 17px;background:linear-gradient(110deg,#716cff,#22cde8);color:#06101e;font-weight:900;text-decoration:none;cursor:pointer;box-shadow:0 10px 30px #5b6cff35;transition:.25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 15px 36px #5b6cff65}.btn.secondary{background:#ffffff12;color:#f5f7ff;border-color:var(--line);box-shadow:none}.btn.small{padding:8px 12px;font-size:12px}
+.teacher-card,.card,.panel,.stat{background:var(--surface);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:20px;padding:21px;box-shadow:var(--shadow)}
+.teacher-card{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;max-width:340px;margin:25px 28px 25px auto;position:relative;z-index:2;animation:floatCard 6s ease-in-out infinite}
+@keyframes floatCard{50%{transform:translateY(-12px)}}
+.avatar{width:104px;height:104px;border-radius:30px;background:linear-gradient(135deg,#6f70ff,#42e4ff);display:grid;place-items:center;color:#071124;font-size:34px;font-weight:1000;box-shadow:0 0 35px #5a74ff65}
+.teacher-card p,.card p,.section-head p{color:var(--muted);font-size:13px}.teacher-card a{color:#7ceaff;font-weight:800;text-decoration:none}
+.stats,.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:24px 0}
+.stat{position:relative;overflow:hidden;transition:.3s}.stat:after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;background:#686dff1c;right:-35px;top:-45px}.stat:hover,.card:hover{transform:translateY(-6px);border-color:#6dceff77}
+.stat b{display:block;font-size:25px;background:linear-gradient(90deg,#fff,#7ceaff);-webkit-background-clip:text;color:transparent}.stat span{font-size:12px;color:var(--muted)}
+.section-head{margin:42px 0 15px}.section-head h2{margin:0;font-size:clamp(23px,3vw,32px);letter-spacing:-.8px}.section-head p{margin:5px 0}
+.grid{margin-top:14px}.card{transition:.3s;overflow:hidden}.card h3{margin:10px 0 5px}.tag{font-size:10px;padding:5px 10px}
+.video-section{margin-top:48px}.video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.video-card{overflow:hidden;border:1px solid var(--line);border-radius:19px;background:var(--surface);box-shadow:var(--shadow);transition:.3s}
+.video-card:hover{transform:translateY(-6px);border-color:#55dcff88}
+.video-card video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#080b1c}
+.video-info{padding:14px 16px}.video-info b{display:block}.video-info small{color:var(--muted)}
+.panel{margin-top:17px}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field{display:flex;flex-direction:column;gap:6px}.full{grid-column:1/-1}
+label{font-size:12px;font-weight:800;color:#b9c5e4}
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#0c1228;color:var(--text);font:inherit;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#6e9bff;box-shadow:0 0 0 3px #637dff22}textarea{min-height:85px}
+.status{font-size:13px;color:var(--muted);margin-top:10px;min-height:20px}.hidden{display:none!important}
+.list{display:grid;gap:10px}.item{padding:14px;border:1px solid var(--line);border-radius:13px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#0d142b}
+.item small{color:var(--muted);display:block}.item b{overflow-wrap:anywhere}
+hr{border:0;border-top:1px solid var(--line)}
+footer{text-align:center;padding:28px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+body.light{--bg:#f4f6ff;--surface:rgba(255,255,255,.85);--surface2:#eef1ff;--text:#17213b;--muted:#66718e;--line:rgba(63,80,150,.17);--shadow:0 24px 70px rgba(36,48,90,.10);background:#f4f6ff;color:var(--text)}
+body.light:before{background:radial-gradient(circle at 12% 15%,#bfcaff80,transparent 32%),radial-gradient(circle at 88% 28%,#a7f5ff70,transparent 28%),linear-gradient(145deg,#f5f7ff,#e9edff)}
+body.light header{background:rgba(247,249,255,.8)}body.light nav a,body.light .themebtn{color:#34405f}body.light .hero:after{background:linear-gradient(90deg,rgba(7,10,26,.88),rgba(8,12,31,.6) 55%,rgba(8,12,31,.18)),linear-gradient(0deg,rgba(8,11,28,.45),transparent 50%)}
+body.light .panel,body.light .card,body.light .stat,body.light .teacher-card,body.light .video-card{background:rgba(255,255,255,.85)}
+body.light input,body.light textarea,body.light select,body.light .item{background:#f7f8ff;color:#17213b}
+@media(max-width:900px){.hero{min-height:560px}.teacher-card{display:none}.video-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.nav{align-items:flex-start;flex-direction:column}.hero{min-height:570px}.hero-content{padding:28px 22px}h1{letter-spacing:-1.7px}.grid,.stats,.formgrid,.video-grid{grid-template-columns:1fr}.full{grid-column:auto}main{padding:18px 13px 55px}nav{justify-content:flex-start}nav a{padding:7px 8px}.item{align-items:flex-start;flex-direction:column}.hero-video{opacity:.35}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
-
 <body>
-<header>
-<div class="nav">
-<div class="brand"><div class="logo">AP</div><span>ARUSH ICT ACADEMY</span></div>
+<div id="particles"></div>
+<header><div class="nav"><div class="brand"><div class="logo">AP</div><span>ARUSH ICT ACADEMY</span></div>
 <nav>
-<a href="?page=home" target="_blank">Home ↗</a>
-<a href="?page=classes" target="_blank">Free Classes ↗</a>
-<a href="?page=paid" target="_blank">Paid Classes ↗</a>
-<a href="?page=account" target="_blank">Student Login ↗</a>
-<a href="?page=feedback" target="_blank">Feedback ↗</a>
-<a href="?page=admin" id="adminNav" class="hidden" target="_blank">Admin ↗</a>
-<button class="themebtn" id="themeBtn">☾ Theme</button>
-</nav>
-</div>
-</header>
-
+<a href="?page=home" target="_blank" rel="noopener">Home ↗</a>
+<a href="?page=classes" target="_blank" rel="noopener">Free Classes ↗</a>
+<a href="?page=paid" target="_blank" rel="noopener">Paid Classes ↗</a>
+<a href="?page=account" target="_blank" rel="noopener">Student Login ↗</a>
+<a href="?page=feedback" target="_blank" rel="noopener">Feedback ↗</a>
+<a href="?page=admin" id="adminNav" class="hidden" target="_blank" rel="noopener">Admin ↗</a>
+<button class="themebtn" id="themeBtn" type="button">☼ Theme</button>
+</nav></div></header>
 <main>
 <section id="homePage">
 <div class="hero">
-<div class="hero-main">
-<span class="eyebrow">A/L ICT • LEARN WITH CONFIDENCE</span>
-<h1>Build your ICT future with <span class="accent">clear learning.</span></h1>
-<p class="lead">Welcome to Arush Priyadarshana Sir’s A/L ICT learning space. Find class recordings, class information and student support in one place.</p>
+<video class="hero-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1600">
+<source src="https://isorepublic.com/wp-content/uploads/2018/06/iso-republic-free-video-typing-macbook-laptop.mp4" type="video/mp4">
+</video>
+<div class="hero-content">
+<span class="eyebrow"><i class="pulse"></i> A/L ICT • LEARN WITH CONFIDENCE</span>
+<h1>Build your ICT future with <span class="accent">next-level learning.</span></h1>
+<p class="lead">Welcome to Arush Priyadarshana Sir’s A/L ICT learning space. Explore class recordings, lessons and student support in one modern learning portal.</p>
 <div class="actions">
-<a class="btn" href="?page=classes" target="_blank">Explore Free Classes ↗</a>
-<a class="btn secondary" href="?page=account" target="_blank">Student Login ↗</a>
+<a class="btn" href="?page=classes" target="_blank" rel="noopener">Explore Free Classes ↗</a>
+<a class="btn secondary" href="?page=account" target="_blank" rel="noopener">Student Login ↗</a>
 </div>
 </div>
-<aside class="teacher-card">
-<div class="avatar">AP</div>
-<h2>Arush Priyadarshana</h2>
-<b style="color:var(--primary)">A/L ICT Teacher</b>
-<p>Learn A/L ICT with structured lessons and recordings.</p>
-<a href="https://www.youtube.com/@arushpriyadarshana386" target="_blank" rel="noopener">Visit YouTube Channel ↗</a>
-</aside>
+<aside class="teacher-card"><div class="avatar">AP</div><h2>Arush Priyadarshana</h2><b style="color:#70eaff">A/L ICT Teacher</b><p>Teacher profile photo and additional details can be added when supplied.</p><a href="https://www.youtube.com/@arushpriyadarshana386" target="_blank" rel="noopener">Visit YouTube Channel ↗</a></aside>
 </div>
-
-<div class="stats">
-<div class="stat"><b>A/L</b><span>Advanced Level ICT</span></div>
-<div class="stat"><b>24/7</b><span>Access learning resources</span></div>
-<div class="stat"><b>Online</b><span>Student learning portal</span></div>
+<div class="stats reveal"><div class="stat"><b>A/L</b><span>Advanced Level ICT</span></div><div class="stat"><b>24/7</b><span>Access learning resources</span></div><div class="stat"><b>ONLINE</b><span>Student learning portal</span></div></div>
+<div class="section-head reveal"><h2>Explore the Academy</h2><p>Everything you need to continue your ICT learning.</p></div>
+<div class="grid reveal">
+<div class="card"><span class="tag">FREE LESSONS</span><h3>Free Class Recordings</h3><p>Access the lessons published by the academy.</p><a class="btn small" href="?page=classes" target="_blank" rel="noopener">Open Classes ↗</a></div>
+<div class="card"><span class="tag">STUDENT PORTAL</span><h3>Student Account</h3><p>Create an account or sign in to your student profile.</p><a class="btn small" href="?page=account" target="_blank" rel="noopener">Open Account ↗</a></div>
+<div class="card"><span class="tag">PREMIUM</span><h3>Paid Classes</h3><p>View paid classes and submit a payment request.</p><a class="btn small" href="?page=paid" target="_blank" rel="noopener">View Classes ↗</a></div>
 </div>
-
-<div class="section-head"><h2>Explore the Academy</h2></div>
-<div class="grid">
-<div class="card"><span class="tag">FREE</span><h3>Free Class Recordings</h3><p>Access shared lesson recordings.</p><a class="btn small" href="?page=classes" target="_blank">Open ↗</a></div>
-<div class="card"><span class="tag">STUDENTS</span><h3>Student Account</h3><p>Create an account or sign in.</p><a class="btn small" href="?page=account" target="_blank">Open ↗</a></div>
-<div class="card"><span class="tag">PAID</span><h3>Paid Classes</h3><p>View class details and request access.</p><a class="btn small" href="?page=paid" target="_blank">Open ↗</a></div>
+<div class="video-section reveal">
+<div class="section-head"><h2>Technology Video Gallery</h2><p>Explore technology, coding and computer learning visuals.</p></div>
+<div class="video-grid">
+<div class="video-card"><video controls preload="none" playsinline poster="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=900"><source src="https://isorepublic.com/wp-content/uploads/2019/01/iso-republic-free-video-003.mp4" type="video/mp4"></video><div class="video-info"><b>Coding & Programming</b><small>Computer coding visual</small></div></div>
+<div class="video-card"><video controls preload="none" playsinline poster="https://images.unsplash.com/photo-1518770660439-4636190af475?w=900"><source src="https://isorepublic.com/wp-content/uploads/2019/01/iso-republic-free-video-012.mp4" type="video/mp4"></video><div class="video-info"><b>Inside a Computer</b><small>Computer hardware visual</small></div></div>
+<div class="video-card"><video controls preload="none" playsinline poster="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900"><source src="https://isorepublic.com/wp-content/uploads/2019/01/iso-republic-free-video-042.mp4" type="video/mp4"></video><div class="video-info"><b>Web Design Workspace</b><small>Web development visual</small></div></div>
+<div class="video-card"><video controls preload="none" playsinline poster="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900"><source src="https://isorepublic.com/wp-content/uploads/2019/01/iso-republic-free-video-039.mp4" type="video/mp4"></video><div class="video-info"><b>Keyboard & Technology</b><small>Computer workspace visual</small></div></div>
+<div class="video-card"><video controls preload="none" playsinline poster="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900"><source src="https://isorepublic.com/wp-content/uploads/2019/01/iso-republic-free-video-010.mp4" type="video/mp4"></video><div class="video-info"><b>Computer Learning</b><small>Digital learning environment</small></div></div>
+<div class="video-card"><video controls preload="none" playsinline poster="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=900"><source src="https://isorepublic.com/wp-content/uploads/2019/01/iso-republic-free-video-017.mp4" type="video/mp4"></video><div class="video-info"><b>Technology Workspace</b><small>Colourful computer setup</small></div></div>
+</div>
+<p class="status">Video footage source: ISO Republic. Check each source site's current usage terms before republishing or commercial use.</p>
 </div>
 </section>
 
@@ -200,449 +125,195 @@ main{padding:22px 14px 50px}
 
 <section id="paidPage" class="hidden">
 <div class="section-head"><h2>Paid Classes</h2><p>Class details and payment requests.</p></div>
-<div class="panel"><div id="paidClasses" class="grid"></div></div>
-<div class="panel">
-<h3>Send a payment request</h3>
-<p class="status">Sign in first. Never enter card PINs or passwords here.</p>
-<form id="paymentForm" class="formgrid">
-<div class="field"><label>Class</label><select name="classId" id="paymentClass" required></select></div>
-<div class="field"><label>Payment reference (optional)</label><input name="reference" maxlength="120" placeholder="Bank slip/reference ID"></div>
-<div class="field full"><label>Note</label><textarea name="note" maxlength="500"></textarea></div>
-<div class="field full"><button class="btn">Send Payment Request</button></div>
-</form>
-<div id="paymentStatus" class="status"></div>
+<div class="panel"><div id="paidClasses" class="list">Loading…</div></div>
+<div class="panel"><h3>Send a payment request</h3><p class="status">Sign in first. Do not enter card numbers, PINs or passwords.</p>
+<form id="paymentForm" class="formgrid"><div class="field"><label>Class</label><select name="classId" id="paymentClass" required></select></div><div class="field"><label>Payment reference (optional)</label><input name="reference" maxlength="120" placeholder="Bank slip/reference ID"></div><div class="field full"><label>Note (optional)</label><textarea name="note" maxlength="500"></textarea></div><div class="field full"><button class="btn">Send Payment Request</button></div></form><div id="paymentStatus" class="status"></div>
 </div>
 </section>
 
 <section id="accountPage" class="hidden">
 <div class="section-head"><h2>Student Account</h2><p>Register or sign in with your email address.</p></div>
-<div class="panel">
-<div class="formgrid">
-<div class="field"><label>Full name (registration)</label><input id="fullName" autocomplete="name"></div>
-<div class="field"><label>Email</label><input id="email" type="email" autocomplete="email"></div>
-<div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password"></div>
-</div>
-<div class="actions">
-<button class="btn" id="loginBtn">Login</button>
-<button class="btn secondary" id="registerBtn">Create Account</button>
-<button class="btn secondary hidden" id="logoutBtn">Logout</button>
-</div>
-<div id="authStatus" class="status">You are not signed in.</div>
-</div>
+<div class="panel"><div class="formgrid"><div class="field"><label>Full name (for registration)</label><input id="fullName" autocomplete="name"></div><div class="field"><label>Email</label><input id="email" type="email" autocomplete="email"></div><div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password"></div></div>
+<div class="actions"><button class="btn" id="loginBtn" type="button">Login</button><button class="btn secondary" id="registerBtn" type="button">Create Account</button><button class="btn secondary hidden" id="logoutBtn" type="button">Logout</button></div><div id="authStatus" class="status">You are not signed in.</div></div>
 </section>
 
 <section id="feedbackPage" class="hidden">
 <div class="section-head"><h2>Student Feedback</h2><p>Sign in to share your learning experience.</p></div>
-<div class="panel">
-<form id="feedbackForm" class="formgrid">
-<div class="field"><label>Your name</label><input name="name" maxlength="60" required></div>
-<div class="field"><label>Feedback</label><input name="message" maxlength="500" required></div>
-<div class="field full"><button class="btn">Submit Feedback</button></div>
-</form>
-<div id="feedbackStatus" class="status"></div>
-</div>
+<div class="panel"><form id="feedbackForm" class="formgrid"><div class="field"><label>Your name</label><input name="name" maxlength="60" required></div><div class="field"><label>Feedback</label><input name="message" maxlength="500" required></div><div class="field full"><button class="btn">Submit Feedback</button></div></form><div id="feedbackStatus" class="status"></div></div>
 <div class="panel"><h3>Recent approved feedback</h3><div id="feedbackList" class="list">Loading…</div></div>
 </section>
 
 <section id="adminPage" class="hidden">
-<div class="section-head"><h2>Admin Dashboard</h2><p>Administrator access only.</p></div>
-<div class="panel">
-<p id="adminStatus" class="status">Checking admin access…</p>
-<div id="adminTools" class="hidden">
+<div class="section-head"><h2>Admin Dashboard</h2><p>Only approved administrators can manage academy content.</p></div>
+<div class="panel"><p id="adminStatus" class="status">Checking admin access…</p><div id="adminTools" class="hidden">
 <h3>Add a class / upload recording</h3>
 <form id="classForm" class="formgrid">
 <div class="field"><label>Class title</label><input name="title" required maxlength="150"></div>
-<div class="field"><label>Class type</label><select name="category"><option value="free">Free</option><option value="paid">Paid</option></select></div>
-<div class="field"><label>Price (LKR)</label><input name="price" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label>Type</label><select name="category"><option value="free">Free</option><option value="paid">Paid</option></select></div>
+<div class="field"><label>Price (LKR, paid classes)</label><input name="price" type="number" min="0" step="0.01" value="0"></div>
 <div class="field"><label>Recording file (optional)</label><input name="recording" type="file" accept="video/*,.mp4,.mov,.webm"></div>
-<div class="field"><label>Class thumbnail photo (optional)</label><input name="thumbnail" type="file" accept="image/*"></div>
 <div class="field full"><label>External YouTube / recording URL (optional)</label><input name="externalUrl" type="url" placeholder="https://..."></div>
 <div class="field full"><label>Description</label><textarea name="description"></textarea></div>
 <div class="field full"><button class="btn">Publish Class</button></div>
 </form>
 <div id="adminClassStatus" class="status"></div>
-<hr>
-<h3>Payment requests</h3>
-<div id="adminPayments" class="list">Loading…</div>
-</div>
-</div>
+<hr style="margin:24px 0"><h3>Payment requests</h3><div id="adminPayments" class="list">Loading…</div>
+</div></div>
 </section>
 </main>
-
 <footer>© <span id="year"></span> ARUSH ICT ACADEMY • A/L ICT Learning Portal</footer>
+
+<script>
+const particleRoot=document.getElementById('particles');
+for(let i=0;i<38;i++){const p=document.createElement('i');p.className='particle';p.style.left=Math.random()*100+'%';p.style.animationDuration=(10+Math.random()*17)+'s';p.style.animationDelay=(-Math.random()*22)+'s';p.style.opacity=(.2+Math.random()*.55);particleRoot.appendChild(p)}
+const revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revealObserver.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+</script>
 
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
 const SUPABASE_URL = "https://qmdjhbskgrunbvglcodn.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_jampDLkrzOlGlsLLceijuA_sGbFrqJH";
-const supabase = createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const BUCKET = "academy-recordings";
 const $ = id => document.getElementById(id);
-const say = (id,msg) => { if($(id)) $(id).textContent=msg; };
+const say = (id,msg) => { if($(id)) $(id).textContent = msg; };
 const page = new URLSearchParams(location.search).get("page") || "home";
+const pages = {home:"homePage",classes:"classesPage",paid:"paidPage",account:"accountPage",feedback:"feedbackPage",admin:"adminPage"};
+Object.values(pages).forEach(id => $(id)?.classList.add("hidden"));
+$(pages[page] || "homePage")?.classList.remove("hidden");
+$("year").textContent = new Date().getFullYear();
+$("themeBtn").onclick = () => { document.body.classList.toggle("light"); localStorage.setItem("arushTheme",document.body.classList.contains("light")?"light":"dark"); };
+if(localStorage.getItem("arushTheme")==="light") document.body.classList.add("light");
 
-const pages={
-home:"homePage",classes:"classesPage",paid:"paidPage",
-account:"accountPage",feedback:"feedbackPage",admin:"adminPage"
-};
-
-Object.values(pages).forEach(id=>$(id)?.classList.add("hidden"));
-
-let currentUser=null,isAdmin=false;
-let freeClassesCache=[],paidClassesCache=[];
-
-const esc = s => String(s??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
-
-$("year").textContent=new Date().getFullYear();
-
-if(localStorage.getItem("arushTheme")==="dark")
-document.body.classList.add("dark");
-
-$("themeBtn").onclick=()=>{
-document.body.classList.toggle("dark");
-localStorage.setItem("arushTheme",
-document.body.classList.contains("dark")?"dark":"light");
-};
-
-function showPage(){
-if(page==="admin"){
-// Admin content remains hidden until the database permission check finishes.
-return;
+let currentUser = null, isAdmin = false, paidClassesCache = [];
+const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function classCard(c, paid=false) {
+  const price = paid ? `<small>Price: LKR ${Number(c.price||0).toLocaleString("en-LK")}</small>` : "";
+  return `<div class="item"><div><b>${esc(c.title)}</b><small>${esc(c.description||"")}</small>${price}</div><button class="btn small" data-open-class="${c.id}">Open recording</button></div>`;
 }
-$(pages[page]||"homePage")?.classList.remove("hidden");
+async function recordingLink(c) {
+  if(c.recording_url) {
+    const {data,error} = await supabase.storage.from(BUCKET).createSignedUrl(c.recording_url,3600);
+    if(error) throw error;
+    return data.signedUrl;
+  }
+  if(c.external_url) return c.external_url;
+  throw new Error("No recording has been added for this class yet.");
 }
-showPage();
-
-function descriptionParts(description){
-const match=String(description||"").match(/\[\[THUMB:(.*?)\]\]/);
-const thumbnail=match?.[1]||"";
-const clean=String(description||"").replace(/\[\[THUMB:.*?\]\]/,"").trim();
-return {thumbnail,clean};
+async function openRecording(id) {
+  const c = [...freeClassesCache,...paidClassesCache].find(x=>x.id===id);
+  if(!c) return;
+  try {
+    if(c.category==="paid") {
+      if(!currentUser) throw new Error("Please sign in first.");
+      const {data:payment,error} = await supabase.from("payments").select("id").eq("class_id",c.id).eq("student_id",currentUser.id).eq("status","approved").maybeSingle();
+      if(error) throw error;
+      if(!payment && !isAdmin) throw new Error("Payment approval is required to access this recording.");
+    }
+    const url = await recordingLink(c);
+    window.open(url,"_blank","noopener");
+  } catch(e) { alert(e.message); }
 }
-
-async function thumbnailUrl(path){
-if(!path)return "";
-const {data,error}=await supabase.storage.from(BUCKET)
-.createSignedUrl(path,3600);
-if(error)return "";
-return data?.signedUrl||"";
+let freeClassesCache=[];
+async function loadClasses() {
+  const {data,error} = await supabase.from("classes").select("*").eq("is_published",true).order("created_at",{ascending:false}).limit(80);
+  if(error) { $("freeClasses").textContent="Could not load classes: "+error.message; $("paidClasses").textContent="Could not load classes."; return; }
+  freeClassesCache=(data||[]).filter(c=>c.category==="free");
+  paidClassesCache=(data||[]).filter(c=>c.category==="paid");
+  $("freeClasses").innerHTML=freeClassesCache.length?freeClassesCache.map(c=>classCard(c)).join(""):"<p>No free classes published yet.</p>";
+  $("paidClasses").innerHTML=paidClassesCache.length?paidClassesCache.map(c=>classCard(c,true)).join(""):"<p>No paid classes published yet.</p>";
+  const sel=$("paymentClass");
+  sel.innerHTML='<option value="">Select a paid class</option>'+paidClassesCache.map(c=>`<option value="${c.id}">${esc(c.title)} — LKR ${Number(c.price||0).toLocaleString("en-LK")}</option>`).join("");
+  document.querySelectorAll("[data-open-class]").forEach(b=>b.onclick=()=>openRecording(b.dataset.openClass));
 }
-
-async function classCard(c,paid=false){
-const parts=descriptionParts(c.description);
-const image=await thumbnailUrl(parts.thumbnail);
-const price=paid?`<small>Price: LKR ${Number(c.price||0).toLocaleString("en-LK")}</small>`:"";
-return `<article class="card class-item">
-${image?`<img class="class-thumb" src="${esc(image)}" alt="Class thumbnail">`:""}
-<span class="tag">${paid?"PAID":"FREE"}</span>
-<h3>${esc(c.title)}</h3>
-<p>${esc(parts.clean)}</p>${price}
-<button class="btn small" data-open-class="${esc(c.id)}">Open recording</button>
-</article>`;
+async function loadFeedback() {
+  const {data,error}=await supabase.from("feedback").select("student_name,message,created_at").eq("is_approved",true).order("created_at",{ascending:false}).limit(15);
+  if(error){$("feedbackList").textContent="Feedback unavailable: "+error.message;return;}
+  $("feedbackList").innerHTML=data?.length?data.map(x=>`<div class="item"><div><b>${esc(x.student_name)}</b><small>${esc(x.message)}</small></div></div>`).join(""):"No approved feedback yet.";
 }
-
-async function recordingLink(c){
-if(c.recording_url){
-const {data,error}=await supabase.storage.from(BUCKET)
-.createSignedUrl(c.recording_url,3600);
-if(error)throw error;
-return data.signedUrl;
+async function checkAdmin(user) {
+  if(!user) return false;
+  const {data,error}=await supabase.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
+  return !error && !!data;
 }
-if(c.external_url)return c.external_url;
-throw new Error("No recording has been added for this class yet.");
+async function refreshAuth(user) {
+  currentUser=user;
+  $("logoutBtn").classList.toggle("hidden",!user);
+  $("loginBtn").classList.toggle("hidden",!!user);
+  $("registerBtn").classList.toggle("hidden",!!user);
+  say("authStatus",user?`Signed in as ${user.email}`:"You are not signed in.");
+  isAdmin=await checkAdmin(user);
+  $("adminNav").classList.toggle("hidden",!isAdmin);
+  if(page==="admin") {
+    say("adminStatus",isAdmin?"Admin access granted.":"Admin access not granted. Sign in with your approved admin account.");
+    $("adminTools").classList.toggle("hidden",!isAdmin);
+    if(isAdmin) loadAdminPayments();
+  }
+  await loadClasses();
 }
-
-async function openRecording(id){
-const c=[...freeClassesCache,...paidClassesCache].find(x=>x.id===id);
-if(!c)return;
-try{
-if(c.category==="paid"){
-if(!currentUser)throw new Error("Please sign in first.");
-const {data:payment,error}=await supabase.from("payments")
-.select("id").eq("class_id",c.id)
-.eq("student_id",currentUser.id)
-.eq("status","approved").maybeSingle();
-if(error)throw error;
-if(!payment&&!isAdmin)
-throw new Error("Payment approval is required to access this recording.");
-}
-const url=await recordingLink(c);
-window.open(url,"_blank","noopener");
-}catch(e){alert(e.message);}
-}
-
-async function loadClasses(){
-const {data,error}=await supabase.from("classes")
-.select("*").eq("is_published",true)
-.order("created_at",{ascending:false}).limit(80);
-
-if(error){
-$("freeClasses").textContent="Could not load classes: "+error.message;
-$("paidClasses").textContent="Could not load classes.";
-return;
-}
-
-freeClassesCache=(data||[]).filter(c=>c.category==="free");
-paidClassesCache=(data||[]).filter(c=>c.category==="paid");
-
-const freeCards=await Promise.all(freeClassesCache.map(c=>classCard(c)));
-const paidCards=await Promise.all(paidClassesCache.map(c=>classCard(c,true)));
-
-$("freeClasses").innerHTML=freeCards.length?freeCards.join(""):"<p>No free classes published yet.</p>";
-$("paidClasses").innerHTML=paidCards.length?paidCards.join(""):"<p>No paid classes published yet.</p>";
-
-$("paymentClass").innerHTML=
-'<option value="">Select a paid class</option>'+
-paidClassesCache.map(c=>`<option value="${esc(c.id)}">${esc(c.title)} — LKR ${Number(c.price||0).toLocaleString("en-LK")}</option>`).join("");
-
-document.querySelectorAll("[data-open-class]").forEach(b=>{
-b.onclick=()=>openRecording(b.dataset.openClass);
-});
-}
-
-async function loadFeedback(){
-const {data,error}=await supabase.from("feedback")
-.select("student_name,message,created_at")
-.eq("is_approved",true)
-.order("created_at",{ascending:false}).limit(15);
-
-if(error){$("feedbackList").textContent="Feedback unavailable: "+error.message;return;}
-
-$("feedbackList").innerHTML=data?.length?
-data.map(x=>`<div class="item"><div><b>${esc(x.student_name)}</b><small>${esc(x.message)}</small></div></div>`).join("")
-:"No approved feedback yet.";
-}
-
-async function checkAdmin(user){
-if(!user)return false;
-const {data,error}=await supabase.from("admin_users")
-.select("user_id").eq("user_id",user.id).maybeSingle();
-return !error&&!!data;
-}
-
-async function refreshAuth(user){
-currentUser=user;
-$("logoutBtn").classList.toggle("hidden",!user);
-$("loginBtn").classList.toggle("hidden",!!user);
-$("registerBtn").classList.toggle("hidden",!!user);
-say("authStatus",user?`Signed in as ${user.email}`:"You are not signed in.");
-
-isAdmin=await checkAdmin(user);
-
-// Admin link is hidden from every non-admin account.
-$("adminNav").classList.toggle("hidden",!isAdmin);
-
-// Never show admin tools until the admin check succeeds.
-if(page==="admin"){
-if(isAdmin){
-$("adminPage").classList.remove("hidden");
-$("adminTools").classList.remove("hidden");
-say("adminStatus","Admin access granted.");
-await loadAdminPayments();
-}else{
-$("adminPage").classList.remove("hidden");
-$("adminTools").classList.add("hidden");
-say("adminStatus","Access denied. Please sign in with an approved admin account.");
-}
-}
-
-await loadClasses();
-}
-
 $("loginBtn").onclick=async()=>{
-const email=$("email").value.trim();
-const password=$("password").value;
-const {error}=await supabase.auth.signInWithPassword({email,password});
-if(error)say("authStatus",error.message);
+  const email=$("email").value.trim(),password=$("password").value;
+  const {error}=await supabase.auth.signInWithPassword({email,password});
+  if(error) say("authStatus",error.message);
 };
-
 $("registerBtn").onclick=async()=>{
-const email=$("email").value.trim();
-const password=$("password").value;
-const full_name=$("fullName").value.trim();
-
-if(!full_name){say("authStatus","Please enter your full name.");return;}
-if(password.length<8){say("authStatus","Use a password with at least 8 characters.");return;}
-
-const {data,error}=await supabase.auth.signUp({
-email,password,options:{data:{full_name}}
-});
-
-if(error)say("authStatus",error.message);
-else say("authStatus",data.session?
-"Account created and signed in.":
-"Account created. Check your email if confirmation is enabled.");
+  const email=$("email").value.trim(),password=$("password").value,full_name=$("fullName").value.trim();
+  if(!full_name){say("authStatus","Please enter your full name.");return;}
+  if(password.length<8){say("authStatus","Use a password with at least 8 characters.");return;}
+  const {data,error}=await supabase.auth.signUp({email,password,options:{data:{full_name}}});
+  if(error) say("authStatus",error.message);
+  else say("authStatus",data.session?"Account created and signed in.":"Account created. Check your email to confirm, then sign in.");
 };
-
-$("logoutBtn").onclick=async()=>{
-const {error}=await supabase.auth.signOut();
-if(error)say("authStatus",error.message);
-};
-
-supabase.auth.onAuthStateChange((_event,session)=>{
-setTimeout(()=>refreshAuth(session?.user||null),0);
-});
-
+$("logoutBtn").onclick=async()=>{const {error}=await supabase.auth.signOut();if(error)say("authStatus",error.message);};
+supabase.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>refreshAuth(session?.user||null),0);});
 const {data:{session}}=await supabase.auth.getSession();
 await refreshAuth(session?.user||null);
 
 $("paymentForm").onsubmit=async e=>{
-e.preventDefault();
-if(!currentUser){say("paymentStatus","Please sign in first.");return;}
-
-const f=new FormData(e.target);
-const classId=f.get("classId");
-const c=paidClassesCache.find(x=>x.id===classId);
-if(!c){say("paymentStatus","Please select a paid class.");return;}
-
-const {error}=await supabase.from("payments").insert({
-student_id:currentUser.id,
-class_id:c.id,
-payment_reference:f.get("reference")||null,
-amount:Number(c.price||0),
-status:"pending"
-});
-
-if(error)say("paymentStatus",error.message);
-else{
-e.target.reset();
-say("paymentStatus","Payment request submitted. Admin will review it.");
-}
+  e.preventDefault();
+  if(!currentUser){say("paymentStatus","Please sign in first.");return;}
+  const f=new FormData(e.target),classId=f.get("classId"),c=paidClassesCache.find(x=>x.id===classId);
+  if(!c){say("paymentStatus","Please select a paid class.");return;}
+  const {error}=await supabase.from("payments").insert({student_id:currentUser.id,class_id:c.id,payment_reference:f.get("reference")||null,amount:Number(c.price||0),status:"pending"});
+  if(error)say("paymentStatus",error.message);else{e.target.reset();say("paymentStatus","Payment request submitted. Admin will review it.");}
 };
-
 $("feedbackForm").onsubmit=async e=>{
-e.preventDefault();
-if(!currentUser){say("feedbackStatus","Please sign in before submitting feedback.");return;}
-
-const f=new FormData(e.target);
-const {error}=await supabase.from("feedback").insert({
-student_id:currentUser.id,
-student_name:f.get("name"),
-message:f.get("message")
-});
-
-if(error)say("feedbackStatus",error.message);
-else{
-e.target.reset();
-say("feedbackStatus","Thank you. Your feedback was submitted for review.");
-}
+  e.preventDefault();if(!currentUser){say("feedbackStatus","Please sign in before submitting feedback.");return;}
+  const f=new FormData(e.target);
+  const {error}=await supabase.from("feedback").insert({student_id:currentUser.id,student_name:f.get("name"),message:f.get("message")});
+  if(error)say("feedbackStatus",error.message);else{e.target.reset();say("feedbackStatus","Thank you. Your feedback was submitted for review.");}
 };
-
 $("classForm").onsubmit=async e=>{
-e.preventDefault();
-if(!isAdmin){say("adminClassStatus","Admin permission required.");return;}
-
-const f=new FormData(e.target);
-const video=f.get("recording");
-const photo=f.get("thumbnail");
-const category=f.get("category");
-let videoPath=null,photoPath=null;
-
-try{
-if(photo&&photo.size){
-if(!photo.type.startsWith("image/"))throw new Error("Choose an image file.");
-if(photo.size>10*1024*1024)throw new Error("Thumbnail must be under 10 MB.");
-
-const safePhoto=photo.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-photoPath=`thumbnails/${crypto.randomUUID()}-${safePhoto}`;
-
-const {error}=await supabase.storage.from(BUCKET)
-.upload(photoPath,photo,{upsert:false,contentType:photo.type});
-if(error)throw error;
-}
-
-if(video&&video.size){
-if(video.size>200*1024*1024)throw new Error("Video maximum size is 200 MB.");
-const safeVideo=video.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-videoPath=`recordings/${crypto.randomUUID()}-${safeVideo}`;
-
-const {error}=await supabase.storage.from(BUCKET)
-.upload(videoPath,video,{upsert:false,contentType:video.type||"video/mp4"});
-if(error)throw error;
-}
-
-const externalUrl=f.get("externalUrl")?.trim()||null;
-if(!videoPath&&!externalUrl)throw new Error("Upload a recording or enter a recording URL.");
-
-const description=(f.get("description")||"").trim()+
-(photoPath?`\n[[THUMB:${photoPath}]]`:"");
-
-const {error}=await supabase.from("classes").insert({
-title:f.get("title"),
-description,
-category,
-recording_url:videoPath,
-external_url:externalUrl,
-price:Number(f.get("price")||0),
-is_published:true
-});
-
-if(error)throw error;
-
-e.target.reset();
-say("adminClassStatus","Class published successfully.");
-await loadClasses();
-
-}catch(err){
-say("adminClassStatus",err.message);
-}
+  e.preventDefault();if(!isAdmin){say("adminClassStatus","Admin permission required.");return;}
+  const f=new FormData(e.target),file=f.get("recording"),category=f.get("category");
+  let path=null;
+  try{
+    if(file && file.size){
+      if(file.size>200*1024*1024) throw new Error("File is too large. Maximum allowed here is 200 MB.");
+      const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+      path=`${crypto.randomUUID()}-${safeName}`;
+      const {error:uploadError}=await supabase.storage.from(BUCKET).upload(path,file,{upsert:false,contentType:file.type||"video/mp4"});
+      if(uploadError) throw uploadError;
+    }
+    const externalUrl=f.get("externalUrl")?.trim()||null;
+    if(!path&&!externalUrl) throw new Error("Upload a recording file or enter an external recording URL.");
+    const {error}=await supabase.from("classes").insert({title:f.get("title"),description:f.get("description"),category,recording_url:path,external_url:externalUrl,price:Number(f.get("price")||0),is_published:true});
+    if(error){if(path)await supabase.storage.from(BUCKET).remove([path]);throw error;}
+    e.target.reset();say("adminClassStatus","Class published successfully.");await loadClasses();
+  }catch(err){say("adminClassStatus",err.message);}
 };
-
 async function loadAdminPayments(){
-const {data,error}=await supabase.from("payments")
-.select("id,student_id,class_id,payment_reference,amount,status,created_at,classes(title)")
-.order("created_at",{ascending:false}).limit(50);
-
-if(error){$("adminPayments").textContent="Could not load payments: "+error.message;return;}
-
-$("adminPayments").innerHTML=data?.length?data.map(p=>`
-<div class="item">
-<div><b>${esc(p.classes?.title||"Class")}</b>
-<small>${esc(p.payment_reference||"No reference")} · LKR ${Number(p.amount).toLocaleString("en-LK")} · ${esc(p.status)}</small></div>
-${p.status==="pending"?`
-<button class="btn small" data-approve="${esc(p.id)}">Approve</button>
-<button class="btn small secondary" data-reject="${esc(p.id)}">Reject</button>
-`:`<span>${esc(p.status)}</span>`}
-</div>`).join(""):"No payment requests yet.";
-
-document.querySelectorAll("[data-approve]").forEach(b=>{
-b.onclick=async()=>{
-const {error}=await supabase.from("payments")
-.update({status:"approved"}).eq("id",b.dataset.approve);
-if(error)alert(error.message);else loadAdminPayments();
-};
-});
-
-document.querySelectorAll("[data-reject]").forEach(b=>{
-b.onclick=async()=>{
-const {error}=await supabase.from("payments")
-.update({status:"rejected"}).eq("id",b.dataset.reject);
-if(error)alert(error.message);else loadAdminPayments();
-};
-});
+  const {data,error}=await supabase.from("payments").select("id,student_id,class_id,payment_reference,amount,status,created_at,classes(title)").order("created_at",{ascending:false}).limit(50);
+  if(error){$("adminPayments").textContent="Could not load payments: "+error.message;return;}
+  $("adminPayments").innerHTML=data?.length?data.map(p=>`<div class="item"><div><b>${esc(p.classes?.title||"Class")}</b><small>${esc(p.payment_reference||"No reference")} · LKR ${Number(p.amount).toLocaleString("en-LK")} · ${esc(p.status)}</small></div>${p.status==="pending"?`<button class="btn small" data-approve="${p.id}">Approve</button>`:`<span>${esc(p.status)}</span>`}</div>`).join(""):"No payment requests yet.";
+  document.querySelectorAll("[data-approve]").forEach(b=>b.onclick=async()=>{
+    const {error}=await supabase.from("payments").update({status:"approved"}).eq("id",b.dataset.approve);
+    if(error)alert(error.message);else loadAdminPayments();
+  });
 }
-
-await loadFeedback();
-
-// Scroll reveal animations
-const observer=new IntersectionObserver(entries=>{
-entries.forEach(entry=>{
-if(entry.isIntersecting){
-entry.target.classList.add("visible");
-observer.unobserve(entry.target);
-}
-});
-},{threshold:.12});
-
-document.querySelectorAll(".hero-main,.teacher-card,.stat,.card,.panel,.section-head")
-.forEach(el=>{
-el.classList.add("reveal");
-observer.observe(el);
-});
+loadFeedback();
 </script>
 </body>
 </html>
